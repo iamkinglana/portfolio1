@@ -1,14 +1,24 @@
+import { motion } from "framer-motion";
+
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
-      <h2 className="text-5xl font-extrabold mb-4">Hi, I'm Enock 👋</h2>
-      <p className="text-xl mb-6">Frontend Developer | React Enthusiast | Problem Solver</p>
-      <a
-        href="#projects"
-        className="bg-white text-indigo-600 px-6 py-3 rounded-lg shadow hover:bg-gray-100 transition"
+    <section className="text-center py-20">
+      <motion.h1
+        className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
       >
-        View My Work
-      </a>
+        Hi, I’m <span className="text-teal-400">Enock</span> 👋
+      </motion.h1>
+      <motion.p
+        className="text-lg text-slate-300 max-w-xl mx-auto"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+      >
+        I build modern web apps & e-commerce experiences with React, Rails, and
+        WordPress. Always pushing for speed, UX, and measurable impact.
+      </motion.p>
     </section>
   );
 }

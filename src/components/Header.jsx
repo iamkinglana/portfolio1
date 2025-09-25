@@ -1,14 +1,16 @@
-export default function Header() {
+import { Sun, Moon } from "lucide-react";
+
+export default function Header({ theme, toggleTheme }) {
   return (
-    <header className="bg-white shadow-md fixed top-0 w-full z-50">
-      <div className="container mx-auto flex justify-between items-center py-4 px-6">
-        <h1 className="text-2xl font-bold text-indigo-600">MyPortfolio</h1>
-        <nav className="space-x-6">
-          <a href="#home" className="hover:text-indigo-600">Home</a>
-          <a href="#about" className="hover:text-indigo-600">About</a>
-          <a href="#projects" className="hover:text-indigo-600">Projects</a>
-          <a href="#contact" className="hover:text-indigo-600">Contact</a>
-        </nav>
+    <header className="sticky top-0 z-50 backdrop-blur-xl bg-black/30 border-b border-white/10">
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <span className="font-bold text-lg text-white">Enock Ngetich</span>
+        <button
+          onClick={toggleTheme}
+          className="p-2 rounded-lg hover:bg-white/10 transition-colors"
+        >
+          {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
       </div>
     </header>
   );
